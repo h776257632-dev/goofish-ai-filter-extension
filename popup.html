@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>闲鱼 AI 商品筛选</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; width: 420px; padding: 14px; color: #222; }
+    h1 { font-size: 18px; margin: 0 0 10px; }
+    label { display: block; font-size: 12px; margin: 10px 0 4px; color: #444; }
+    input, textarea, select { width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #ccc; border-radius: 8px; font-size: 12px; }
+    textarea { min-height: 56px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; }
+    .check input { width: auto; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    button { padding: 8px; border: 0; border-radius: 9px; cursor: pointer; background: #222; color: white; font-size: 12px; }
+    button.secondary { background: #eee; color: #222; }
+    button.danger { background: #8b1e1e; }
+    .status { margin-top: 10px; padding: 8px; border-radius: 8px; background: #f5f5f5; white-space: pre-wrap; font-size: 12px; max-height: 150px; overflow: auto; }
+    .hint { font-size: 12px; color: #777; line-height: 1.5; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>闲鱼 AI 商品筛选</h1>
+
+  <label>筛选名称 / 包含关键词，逗号分隔</label>
+  <textarea id="includeKeywords"></textarea>
+
+  <label>排除关键词，逗号分隔</label>
+  <textarea id="excludeKeywords"></textarea>
+
+  <label>正向加分词，逗号分隔</label>
+  <textarea id="positiveKeywords"></textarea>
+
+  <div class="row3">
+    <div>
+      <label>最低价格</label>
+      <input id="minPrice" type="number" />
+    </div>
+    <div>
+      <label>最高价格</label>
+      <input id="maxPrice" type="number" />
+    </div>
+    <div>
+      <label>最低分</label>
+      <input id="minScore" type="number" min="0" max="100" />
+    </div>
+  </div>
+
+  <div class="row3">
+    <div>
+      <label>发布时间</label>
+      <select id="publishTime">
+        <option>不限</option>
+        <option>1小时内</option>
+        <option>3小时内</option>
+        <option>今天</option>
+        <option>3天内</option>
+      </select>
+    </div>
+    <div>
+      <label>筛选间隔/秒</label>
+      <input id="intervalSeconds" type="number" min="30" />
+    </div>
+    <div>
+      <label>浮动/秒</label>
+      <input id="jitterSeconds" type="number" min="0" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>每次最多商品数</label>
+      <input id="maxItemsPerScan" type="number" min="1" />
+    </div>
+    <div>
+      <label>AI 模型</label>
+      <input id="model" />
+    </div>
+  </div>
+
+  <label>SiliconFlow API Key</label>
+  <input id="siliconflowApiKey" type="password" placeholder="不会内置在插件包里，请自行填写" />
+
+  <div class="check"><input id="aiEnabled" type="checkbox" /> <span>启用 AI 打分</span></div>
+  <div class="check"><input id="autoDownload" type="checkbox" /> <span>命中商品自动下载 JSON</span></div>
+  <div class="check"><input id="browserNotification" type="checkbox" /> <span>命中商品浏览器通知</span></div>
+
+  <div class="buttons">
+    <button id="saveBtn">保存配置</button>
+    <button id="scanBtn">立即筛选</button>
+    <button id="startBtn">开始定时筛选</button>
+    <button id="stopBtn" class="danger">停止定时筛选</button>
+    <button id="downloadBtn" class="secondary">下载上次结果</button>
+    <button id="openPromptBtn" class="secondary">提示词说明</button>
+  </div>
+
+  <div class="hint">
+    本插件只在当前闲鱼搜索结果页提取和筛选商品；间隔浮动用于避免固定频率请求造成突发压力，不提供绕过验证、验证码或平台限制能力。
+  </div>
+
+  <div id="status" class="status">加载中...</div>
+  <script src="popup.js"></script>
+</body>
+</html>

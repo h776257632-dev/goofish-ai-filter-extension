@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Goofish AI Product Filter",
+  "version": "0.1.0",
+  "description": "在当前闲鱼搜索结果页提取商品，按本地规则和可选 AI 打分筛选，并通知/下载命中商品。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms",
+    "downloads",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.goofish.com/*",
+    "https://api.siliconflow.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.goofish.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Goofish AI Filter",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}
